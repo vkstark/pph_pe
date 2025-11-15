@@ -205,3 +205,9 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# PhonePe Project Specific
+phonepe_data/
+phonepe_pulse.db
+test_phonepe.db
+*.db
