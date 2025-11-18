@@ -1,0 +1,413 @@
+
+================================================================================
+BENGALURU LUXURY HOUSING - EXPLORATORY DATA ANALYSIS
+================================================================================
+================================================================================
+LOADING DATA
+================================================================================
+✓ Data loaded successfully
+  Shape: (100000, 17)
+  Memory usage: 88.10 MB
+
+================================================================================
+BASIC DATASET INFORMATION
+================================================================================
+
+1. Column Names and Data Types:
+--------------------------------------------------------------------------------
+ 1. Project_ID                : object    
+ 2. Micro_Market              : object    
+ 3. Builder                   : object    
+ 4. Configuration             : object    
+ 5. Ticket_Price_Cr           : float64   
+ 6. Super_Builtup_Area        : int64     
+ 7. Possession_Status         : object    
+ 8. Amenity_Score             : float64   
+ 9. Booking_Status            : object    
+10. Purchase_Quarter          : object    
+11. Sales_Channel             : object    
+12. Buyer_Type                : object    
+13. Buyer_Comments            : object    
+14. Inquiry_Date              : object    
+15. Floor_Preference          : object    
+16. Parking_Slots             : int64     
+17. Facing                    : object    
+
+2. Dataset Shape:
+--------------------------------------------------------------------------------
+   Rows: 100,000
+   Columns: 17
+
+3. First 5 Records:
+--------------------------------------------------------------------------------
+  Project_ID Micro_Market               Builder Configuration  Ticket_Price_Cr  Super_Builtup_Area              Possession_Status  Amenity_Score Booking_Status Purchase_Quarter      Sales_Channel Buyer_Type                        Buyer_Comments Inquiry_Date Floor_Preference  Parking_Slots      Facing
+0  PRJ001000   HSR Layout  Aparna Constructions        4.5BHK             8.93                2820  Under Construction - 6 months           78.0        Inquiry          Q1-FY24    Channel Partner   Investor               Need legal verification   2024-12-10       High Floor              2  South-West
+1  PRJ001001   Whitefield              RMZ Corp          3BHK             2.52                1960    Under Construction - 1 year            NaN      Cancelled          Q3-FY23    Channel Partner  Corporate              Area development pending   2024-02-11        Low Floor              1        West
+2  PRJ001002       Hebbal     Adarsh Developers        2.5BHK             2.02                1585    Under Construction - 1 year           74.0        Inquiry          Q4-FY24       Direct Sales        NRI                    Considering budget   2024-10-27        Mid Floor              1       South
+3  PRJ001003  Hennur Road     Adarsh Developers        3.5BHK             5.85                2069   Under Construction - 2 years           74.0         Booked          Q1-FY25  Digital Marketing        NRI  Good connectivity and infrastructure   2025-04-16        Mid Floor              2       North
+4  PRJ001004    Yelahanka         Embassy Group          2BHK             2.98                1343  Under Construction - 6 months            NaN     Site Visit          Q1-FY23      Online Portal   Investor             Waiting for bank approval   2025-10-09       High Floor              2        West
+
+4. Last 5 Records:
+--------------------------------------------------------------------------------
+      Project_ID Micro_Market             Builder Configuration  Ticket_Price_Cr  Super_Builtup_Area              Possession_Status  Amenity_Score Booking_Status Purchase_Quarter        Sales_Channel Buyer_Type                 Buyer_Comments Inquiry_Date Floor_Preference  Parking_Slots      Facing
+99995  PRJ100995  Hennur Road   Godrej Properties          3BHK             3.95                1543  Under Construction - 6 months           90.0         Booked          Q1-FY25  Property Exhibition   End User    Very well planned community   2025-10-01        Mid Floor              2  South-East
+99996  PRJ100996     JP Nagar  Shapoorji Pallonji          3BHK             3.51                1479    Under Construction - 1 year           71.0      Cancelled          Q1-FY24      Channel Partner        NRI  Possession timeline uncertain   2024-09-04        Mid Floor              2  North-West
+99997  PRJ100997  Devanahalli   Mantri Developers          3BHK             4.74                1505                  Ready to Move           65.0         Booked          Q2-FY25         Direct Sales   End User   Premium quality construction   2025-09-08        Mid Floor              2       North
+99998  PRJ100998   HSR Layout       Brigade Group          4BHK             6.62                2768  Under Construction - 6 months           76.0         Booked          Q4-FY24        Online Portal   Investor    Good appreciation potential   2024-10-17       High Floor              3  South-East
+99999  PRJ100999    Bellandur         Puravankara        3.5BHK             4.66                1881   Under Construction - 2 years           83.0         Booked          Q3-FY23      Channel Partner   Investor    Very well planned community   2025-11-15        Mid Floor              2  South-West
+
+5. Random Sample (5 records):
+--------------------------------------------------------------------------------
+      Project_ID       Micro_Market             Builder Configuration  Ticket_Price_Cr  Super_Builtup_Area              Possession_Status  Amenity_Score Booking_Status Purchase_Quarter        Sales_Channel Buyer_Type                 Buyer_Comments Inquiry_Date Floor_Preference  Parking_Slots      Facing
+27893  PRJ028893          Yelahanka   Salarpuria Sattva          3BHK             3.14                1943  Under Construction - 6 months            NaN     Site Visit          Q1-FY23      Channel Partner  Corporate      Waiting for bank approval   2025-06-11        Mid Floor              2       South
+6171   PRJ007171  Bannerghatta Road    Sobha Developers        2.5BHK             2.37                1322  Under Construction - 6 months           76.0      Cancelled          Q1-FY25            Reference   Investor  Comparing with other projects   2024-09-11       High Floor              2  North-West
+40882  PRJ041882    Electronic City   Provident Housing          2BHK             1.74                1096    Under Construction - 1 year           75.0         Booked          Q2-FY25        Online Portal   End User      Loved the spacious layout   2025-07-13        Mid Floor              1        East
+26183  PRJ027183         HSR Layout  Shriram Properties          3BHK             4.64                1474   Under Construction - 2 years           81.0      Cancelled          Q2-FY23  Property Exhibition   Investor   Waiting for price correction   2023-12-25       High Floor              1        East
+69660  PRJ070660              Hoodi      Prestige Group          2BHK             2.80                1395    Under Construction - 1 year           80.0         Booked          Q3-FY23            Reference   Investor            Top notch amenities   2024-04-28        Low Floor              1  North-East
+
+================================================================================
+MISSING VALUE ANALYSIS
+================================================================================
+
+Missing Values Summary:
+--------------------------------------------------------------------------------
+                        Column  Missing_Count  Missing_Percentage Data_Type
+Amenity_Score    Amenity_Score           4997               4.997   float64
+Buyer_Comments  Buyer_Comments           3006               3.006    object
+
+✓ Total missing values: 8,003 (0.47% of all data)
+
+================================================================================
+NUMERICAL COLUMNS ANALYSIS
+================================================================================
+
+Numerical columns: ['Ticket_Price_Cr', 'Super_Builtup_Area', 'Amenity_Score', 'Parking_Slots']
+
+Statistical Summary:
+--------------------------------------------------------------------------------
+       Ticket_Price_Cr  Super_Builtup_Area  Amenity_Score  Parking_Slots
+count    100000.000000       100000.000000   95003.000000  100000.000000
+mean          4.159848         1834.754910      75.238782       1.782560
+std           2.690617          766.178174       8.914141       0.753794
+min           1.500000         1000.000000      60.000000       1.000000
+25%           2.590000         1325.000000      68.000000       1.000000
+50%           3.400000         1600.000000      76.000000       2.000000
+75%           4.860000         2093.000000      82.000000       2.000000
+max          29.980000         7998.000000      95.000000       4.000000
+
+Additional Statistics:
+--------------------------------------------------------------------------------
+
+Ticket_Price_Cr:
+  Mean: 4.16
+  Median: 3.40
+  Std Dev: 2.69
+  Min: 1.50
+  Max: 29.98
+  Range: 28.48
+  Skewness: 3.73
+  Kurtosis: 22.96
+
+Super_Builtup_Area:
+  Mean: 1834.75
+  Median: 1600.00
+  Std Dev: 766.18
+  Min: 1000.00
+  Max: 7998.00
+  Range: 6998.00
+  Skewness: 2.50
+  Kurtosis: 11.03
+
+Amenity_Score:
+  Mean: 75.24
+  Median: 76.00
+  Std Dev: 8.91
+  Min: 60.00
+  Max: 95.00
+  Range: 35.00
+  Skewness: 0.13
+  Kurtosis: -0.75
+
+Parking_Slots:
+  Mean: 1.78
+  Median: 2.00
+  Std Dev: 0.75
+  Min: 1.00
+  Max: 4.00
+  Range: 3.00
+  Skewness: 0.65
+  Kurtosis: -0.12
+
+================================================================================
+CATEGORICAL COLUMNS ANALYSIS
+================================================================================
+
+Categorical columns: ['Project_ID', 'Micro_Market', 'Builder', 'Configuration', 'Possession_Status', 'Booking_Status', 'Purchase_Quarter', 'Sales_Channel', 'Buyer_Type', 'Buyer_Comments', 'Inquiry_Date', 'Floor_Preference', 'Facing']
+
+Unique Values Count:
+--------------------------------------------------------------------------------
+Project_ID               : 100000 unique values
+Micro_Market             :    20 unique values
+Builder                  :    20 unique values
+Configuration            :     8 unique values
+Possession_Status        :     5 unique values
+Booking_Status           :     4 unique values
+Purchase_Quarter         :    10 unique values
+Sales_Channel            :     6 unique values
+Buyer_Type               :     4 unique values
+Buyer_Comments           :    30 unique values
+Inquiry_Date             :   730 unique values
+Floor_Preference         :     4 unique values
+Facing                   :     8 unique values
+
+Top 5 Values for Each Categorical Column:
+--------------------------------------------------------------------------------
+
+Project_ID:
+  PRJ001000                     :      1 ( 0.00%)
+  PRJ001001                     :      1 ( 0.00%)
+  PRJ001002                     :      1 ( 0.00%)
+  PRJ001003                     :      1 ( 0.00%)
+  PRJ001004                     :      1 ( 0.00%)
+
+Micro_Market:
+  Koramangala                   :   5111 ( 5.11%)
+  Hebbal                        :   5098 ( 5.10%)
+  Yelahanka                     :   5065 ( 5.07%)
+  Hennur Road                   :   5045 ( 5.04%)
+  Devanahalli                   :   5043 ( 5.04%)
+
+Builder:
+  Provident Housing             :   5170 ( 5.17%)
+  Salarpuria Sattva             :   5085 ( 5.08%)
+  Embassy Group                 :   5077 ( 5.08%)
+  Concorde Group                :   5061 ( 5.06%)
+  Sobha Developers              :   5056 ( 5.06%)
+
+Configuration:
+  3BHK                          :  30177 (30.18%)
+  2BHK                          :  24775 (24.77%)
+  2.5BHK                        :  15130 (15.13%)
+  4BHK                          :  11946 (11.95%)
+  3.5BHK                        :   9969 ( 9.97%)
+
+Possession_Status:
+  Under Construction - 1 year   :  29990 (29.99%)
+  Under Construction - 6 months :  24932 (24.93%)
+  Under Construction - 2 years  :  20007 (20.01%)
+  Ready to Move                 :  15022 (15.02%)
+  Under Construction - 3 years  :  10049 (10.05%)
+
+Booking_Status:
+  Booked                        :  40419 (40.42%)
+  Inquiry                       :  28207 (28.21%)
+  Site Visit                    :  18032 (18.03%)
+  Cancelled                     :  13342 (13.34%)
+
+Purchase_Quarter:
+  Q1-FY24                       :  10160 (10.16%)
+  Q4-FY23                       :  10057 (10.06%)
+  Q2-FY24                       :  10024 (10.02%)
+  Q3-FY23                       :   9997 (10.00%)
+  Q3-FY24                       :   9997 (10.00%)
+
+Sales_Channel:
+  Channel Partner               :  34833 (34.83%)
+  Direct Sales                  :  29995 (30.00%)
+  Online Portal                 :  15030 (15.03%)
+  Reference                     :  10052 (10.05%)
+  Digital Marketing             :   5108 ( 5.11%)
+
+Buyer_Type:
+  End User                      :  50176 (50.18%)
+  Investor                      :  30003 (30.00%)
+  NRI                           :  14773 (14.77%)
+  Corporate                     :   5048 ( 5.05%)
+
+Buyer_Comments:
+  Evaluating investment         :   4608 ( 4.61%)
+  Exploring options             :   4575 ( 4.58%)
+  Considering budget            :   4534 ( 4.53%)
+  Need legal verification       :   4521 ( 4.52%)
+  Waiting for bank approval     :   4477 ( 4.48%)
+
+Inquiry_Date:
+  2025-06-10                    :    174 ( 0.17%)
+  2024-06-18                    :    174 ( 0.17%)
+  2025-07-13                    :    172 ( 0.17%)
+  2023-12-04                    :    170 ( 0.17%)
+  2024-01-20                    :    169 ( 0.17%)
+
+Floor_Preference:
+  Mid Floor                     :  39855 (39.86%)
+  High Floor                    :  35118 (35.12%)
+  Low Floor                     :  19891 (19.89%)
+  Penthouse Floor               :   5136 ( 5.14%)
+
+Facing:
+  North-East                    :  12586 (12.59%)
+  South-East                    :  12550 (12.55%)
+  East                          :  12531 (12.53%)
+  North                         :  12518 (12.52%)
+  South-West                    :  12499 (12.50%)
+
+================================================================================
+BUSINESS INSIGHTS
+================================================================================
+
+1. Booking Status Distribution:
+--------------------------------------------------------------------------------
+   Booked         :  40419 (40.42%)
+   Inquiry        :  28207 (28.21%)
+   Site Visit     :  18032 (18.03%)
+   Cancelled      :  13342 (13.34%)
+
+   ✓ Booking Conversion Rate: 40.42%
+
+2. Top 10 Builders by Total Sales:
+--------------------------------------------------------------------------------
+                     Total_Sales_Cr  Avg_Ticket_Cr  Projects
+Builder                                                     
+Salarpuria Sattva          21217.99       4.172663      5085
+Concorde Group             21197.11       4.188324      5061
+Embassy Group              21097.24       4.155454      5077
+Sobha Developers           21086.51       4.170591      5056
+Provident Housing          21016.82       4.065149      5170
+Mahindra Lifespaces        21001.34       4.204472      4995
+Mantri Developers          20994.20       4.167997      5037
+Assetz Property            20991.04       4.158288      5048
+Nitesh Estates             20906.50       4.212472      4963
+Adarsh Developers          20801.12       4.171069      4987
+
+3. Top 10 Micro Markets by Activity:
+--------------------------------------------------------------------------------
+                Project_ID Ticket_Price_Cr          
+                     count             sum      mean
+Micro_Market                                        
+Koramangala           5111        21601.05  4.226384
+Hebbal                5098        21377.39  4.193290
+Yelahanka             5065        21096.97  4.165246
+Hennur Road           5045        20999.95  4.162527
+Devanahalli           5043        20593.88  4.083657
+Varthur               5022        21247.84  4.230952
+Bellandur             5016        20959.93  4.178614
+KR Puram              5011        20990.88  4.188960
+JP Nagar              5004        21058.76  4.208385
+Electronic City       5003        20795.25  4.156556
+
+4. Configuration Demand Analysis:
+--------------------------------------------------------------------------------
+   3BHK        :  30177 (30.18%) - Avg Price: ₹3.74 Cr
+   2BHK        :  24775 (24.77%) - Avg Price: ₹2.25 Cr
+   2.5BHK      :  15130 (15.13%) - Avg Price: ₹2.75 Cr
+   4BHK        :  11946 (11.95%) - Avg Price: ₹6.25 Cr
+   3.5BHK      :   9969 ( 9.97%) - Avg Price: ₹4.75 Cr
+   4.5BHK      :   5001 ( 5.00%) - Avg Price: ₹7.97 Cr
+   5BHK        :   2005 ( 2.00%) - Avg Price: ₹11.51 Cr
+   Penthouse   :    997 ( 1.00%) - Avg Price: ₹20.90 Cr
+
+5. Sales Channel Performance:
+--------------------------------------------------------------------------------
+   Reference           : 40.75% conversion (10,052 inquiries)
+   Digital Marketing   : 40.56% conversion (5,108 inquiries)
+   Channel Partner     : 40.55% conversion (34,833 inquiries)
+   Direct Sales        : 40.34% conversion (29,995 inquiries)
+   Online Portal       : 40.27% conversion (15,030 inquiries)
+   Property Exhibition : 39.60% conversion (4,982 inquiries)
+
+6. Buyer Type Distribution:
+--------------------------------------------------------------------------------
+            Count  Avg_Ticket_Cr  Conversion_%
+Buyer_Type                                    
+Corporate    5048           4.15         39.28
+End User    50176           4.16         40.47
+Investor    30003           4.16         40.10
+NRI         14773           4.16         41.28
+
+7. Possession Status Impact on Bookings:
+--------------------------------------------------------------------------------
+   Ready to Move                      : 49.86% conversion (15,022 units)
+   Under Construction - 6 months      : 39.27% conversion (24,932 units)
+   Under Construction - 1 year        : 38.71% conversion (29,990 units)
+   Under Construction - 3 years       : 38.51% conversion (10,049 units)
+   Under Construction - 2 years       : 38.28% conversion (20,007 units)
+
+8. Amenity Score Analysis:
+--------------------------------------------------------------------------------
+Amenity_Category
+Below 60    38.217682
+60-70       37.402059
+70-80       39.638598
+80-90       43.386150
+90+         49.398887
+Name: Booking_Status, dtype: float64
+
+9. Quarterly Booking Trends:
+--------------------------------------------------------------------------------
+Purchase_Quarter
+Q1-FY23    3956
+Q1-FY24    4124
+Q1-FY25    3994
+Q2-FY23    3998
+Q2-FY24    4027
+Q2-FY25    4057
+Q3-FY23    4010
+Q3-FY24    4048
+Q4-FY23    4107
+Q4-FY24    4098
+Name: Booking_Status, dtype: int64
+
+10. Price Analysis by Configuration:
+--------------------------------------------------------------------------------
+               Min_Cr  Max_Cr  Mean_Cr  Median_Cr
+Configuration                                    
+2.5BHK           2.00    3.50     2.75       2.75
+2BHK             1.50    3.00     2.25       2.24
+3.5BHK           3.50    6.00     4.75       4.75
+3BHK             2.50    5.00     3.74       3.74
+4.5BHK           6.00   10.00     7.97       7.97
+4BHK             4.50    8.00     6.25       6.24
+5BHK             8.00   15.00    11.51      11.53
+Penthouse       12.03   29.98    20.90      20.93
+
+================================================================================
+DATA QUALITY CHECKS
+================================================================================
+
+1. Duplicate Rows: 0
+2. Duplicate Project IDs: 0
+
+3. Checking for negative values:
+   Ticket_Price_Cr: 0 negative values
+   Super_Builtup_Area: 0 negative values
+   Amenity_Score: 0 negative values
+   Parking_Slots: 0 negative values
+
+4. Outlier Detection (Ticket Price):
+   Potential outliers: 5020 (5.02%)
+
+5. Amenity Score Range Check:
+   Invalid scores (outside 0-100): 0
+
+================================================================================
+✓ No critical data quality issues found!
+
+================================================================================
+GENERATING EDA REPORT
+================================================================================
+✓ EDA report saved to: /home/user/pph_pe/documentation/eda_report.txt
+
+================================================================================
+EDA COMPLETED SUCCESSFULLY!
+================================================================================
+
+Key Findings:
+1. Dataset contains 100,000 records across 17 columns
+2. Booking conversion rate: 40.42%
+3. Total market value: ₹415,984.80 Crores
+4. Data quality: 99.53% complete
+
+Next Steps:
+→ Data cleaning and preprocessing
+→ Feature engineering
+→ SQL database integration

@@ -1,0 +1,29 @@
+BENGALURU LUXURY HOUSING - EDA REPORT
+================================================================================
+Generated: 2025-11-18 04:29:47
+
+DATASET OVERVIEW
+--------------------------------------------------------------------------------
+Total Records: 100,000
+Total Columns: 17
+Date Range: 2023-11-20 to 2025-11-18
+
+KEY METRICS
+--------------------------------------------------------------------------------
+Total Transaction Value: ₹415,984.80 Crores
+Average Ticket Size: ₹4.16 Crores
+Booking Conversion Rate: 40.42%
+Total Bookings: 40,419
+
+TOP PERFORMERS
+--------------------------------------------------------------------------------
+Top Builder: Salarpuria Sattva
+Top Micro Market: Koramangala
+Most Popular Configuration: 3BHK
+Best Sales Channel: Channel Partner
+
+DATA QUALITY
+--------------------------------------------------------------------------------
+Missing Values: 8,003
+Duplicate Records: 0
+Completeness: 99.53%

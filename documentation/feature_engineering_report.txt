@@ -1,0 +1,71 @@
+FEATURE ENGINEERING REPORT
+================================================================================
+Generated: 2025-11-18 04:32:41
+
+FEATURES CREATED:
+--------------------------------------------------------------------------------
+1. Price Features: Price_per_Sqft, Price_Category, Price_vs_Market_Pct
+2. Temporal Features: Inquiry_Year, Inquiry_Month, Days_Since_Inquiry, Quarter_Number, Financial_Year
+3. Booking Features: Booking_Flag, Inquiry_Stage, Conversion_Score
+4. Property Features: BHK_Count, Is_Penthouse, Size_Category, Possession_Months, Parking_Adequacy
+5. Amenity Features: Amenity_Category, Amenity_Value_Score
+6. Location Features: Market_Popularity_Score, Market_Price_Level, Builder_Market_Count
+7. Builder Features: Builder_Booking_Rate, Builder_Premium_Score, Builder_Size
+8. Interaction Features: Is_Premium_Property, Investment_Attractiveness, High_Value_Deal
+9. Text Features: Comment_Sentiment, Has_Comments
+
+================================================================================
+Original features: 17
+New features: 31
+Total features: 48
+
+ALL FEATURES:
+--------------------------------------------------------------------------------
+ 1. Project_ID
+ 2. Micro_Market
+ 3. Market_Popularity_Score
+ 4. Market_Price_Level
+ 5. Builder
+ 6. Builder_Booking_Rate
+ 7. Builder_Premium_Score
+ 8. Builder_Size
+ 9. Builder_Project_Count
+10. Builder_Market_Count
+11. Configuration
+12. BHK_Count
+13. Is_Penthouse
+14. Super_Builtup_Area
+15. Size_Category
+16. Parking_Slots
+17. Parking_Adequacy
+18. Floor_Preference
+19. Facing
+20. Ticket_Price_Cr
+21. Price_per_Sqft
+22. Price_Category
+23. Price_vs_Market_Pct
+24. Amenity_Score
+25. Amenity_Category
+26. Amenity_Value_Score
+27. Possession_Status
+28. Possession_Months
+29. Booking_Status
+30. Booking_Flag
+31. Inquiry_Stage
+32. Conversion_Score
+33. Purchase_Quarter
+34. Quarter_Number
+35. Financial_Year
+36. Inquiry_Date
+37. Inquiry_Year
+38. Inquiry_Month
+39. Inquiry_Month_Name
+40. Days_Since_Inquiry
+41. Sales_Channel
+42. Buyer_Type
+43. Buyer_Comments
+44. Comment_Sentiment
+45. Has_Comments
+46. Is_Premium_Property
+47. Investment_Attractiveness
+48. High_Value_Deal
